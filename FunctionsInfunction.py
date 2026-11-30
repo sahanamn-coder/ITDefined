@@ -16,7 +16,15 @@ def outerfun():
     def innerfun():
         print("This is 1st inner function inside main function")
     innerfun()
-
+   
+ 
 print(outerfun())
 output=outerfun()
 
+#function in function code 
+def cart(item,price):
+    def totalprice():
+        return price*item
+    return totalprice()
+
+print(cart(5,10))
