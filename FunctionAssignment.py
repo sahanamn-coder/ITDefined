@@ -46,3 +46,73 @@ def is_primenum(n):
 
 prime = is_primenum(int(input("enter a number :")))
 print(prime)
+
+
+#Create a function with default arguments to calculate simple interest.
+def getSimpleIntrest(principal, rate=5, time=1):
+    return (principal * rate * time) / 100
+
+out = getSimpleIntrest(1000, 10, 2)
+print(f"Simple Interest: {out}")
+out1 = getSimpleIntrest(2000)
+print(f"Simple Interest: {out1}")
+
+
+
+#Create a function that accepts multiple arguments using *args and returns their sum.
+
+def sum_multiple(*args):
+    return sum(args)
+
+result = sum_multiple(1, 2, 3, 4, 5)
+print(f"Sum: {result}")
+
+
+
+#Create a function that accepts keyword arguments using **kwargs and displays student details.
+def display_student_details(**kwargs):
+    for key, value in kwargs.items():
+        print(f"{key}: {value}")
+
+display_student_details(name="Alice", age=20, grade="A")
+
+
+#Create a function that returns multiple values: sum, subtraction, multiplication, and division.
+def calculate_operations(num1, num2):
+    sum_result = num1 + num2
+    subtraction_result = num1 - num2
+    multiplication_result = num1 * num2
+    division_result = num1 / num2 if num2 != 0 else None
+    return sum_result, subtraction_result, multiplication_result, division_result
+
+print(calculate_operations(10, 5))
+
+
+#Create a function to check whether a string is a palindrome.
+def is_palindrome(s):
+    return s == s[::-1]
+
+print(is_palindrome("racecar"))  # True
+print(is_palindrome("hello"))    # False    
+
+#using for loop 
+def is_palindrome_loop(s):
+    length = len(s)
+    for i in range(length // 2):
+        if s[i] != s[length - 1 - i]:
+            return False
+    return True     
+
+print(is_palindrome_loop("mom"))  # True
+print(is_palindrome_loop("car"))    # False
+
+
+
+#Create a recursive function to calculate factorial.
+def recursive_factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * recursive_factorial(n - 1)
+
+print(recursive_factorial(5))  
